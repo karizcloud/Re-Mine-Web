@@ -1,0 +1,336 @@
+/* ==========================================================================
+   Material Landscape Interactive Visualizations CSS (Spacious & Aligned)
+   ========================================================================== */
+
+.material-landscape-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  grid-template-rows: 190px 190px;
+  gap: 12px;
+  width: 100%;
+  margin: 18px 0 20px;
+}
+
+.landscape-tile {
+  position: relative;
+  border-radius: 14px;
+  padding: 16px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 260ms ease,
+              border-color 260ms ease;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.landscape-tile.is-hovered {
+  transform: translateY(-3px) scale(1.015);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  z-index: 10;
+}
+
+.landscape-tile.is-dimmed {
+  opacity: 0.82;
+}
+
+/* Tile Headers & Footers */
+.tile-header {
+  position: relative;
+  z-index: 2;
+}
+
+.tile-header h3 {
+  font-family: var(--sans, 'DM Sans', sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tile-footer {
+  position: relative;
+  z-index: 2;
+}
+
+.tile-footer p {
+  font-size: 11px;
+  line-height: 1.3;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 400;
+}
+
+.tile-visualization {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   1. COPPER TILE (Tall Left Tile)
+   -------------------------------------------------------------------------- */
+.tile-copper {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  background: linear-gradient(160deg, #964d27 0%, #7d3d1d 100%);
+  border-color: rgba(230, 130, 80, 0.35);
+}
+
+.copper-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.copper-path {
+  transition: stroke 300ms ease, opacity 300ms ease;
+}
+
+.tile-copper.is-hovered .copper-path {
+  stroke: #ff9e63;
+  opacity: 0.95;
+}
+
+.copper-pulse {
+  filter: drop-shadow(0 0 6px rgba(255, 184, 140, 0.85));
+  transition: filter 300ms ease;
+}
+
+.tile-copper.is-hovered .copper-pulse {
+  filter: drop-shadow(0 0 10px rgba(255, 210, 170, 1));
+}
+
+/* --------------------------------------------------------------------------
+   2. ALUMINIUM TILE (Top Middle Tile)
+   -------------------------------------------------------------------------- */
+.tile-aluminium {
+  grid-column: 2;
+  grid-row: 1;
+  background: linear-gradient(145deg, #6c7473 0%, #58605f 100%);
+  border-color: rgba(220, 225, 224, 0.3);
+}
+
+.aluminium-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.frame-line {
+  transition: stroke 300ms ease, opacity 300ms ease;
+}
+
+.tile-aluminium.is-hovered .frame-line {
+  stroke: #ffffff;
+  opacity: 0.95;
+}
+
+/* Metallic Light Sweep */
+.metallic-sweep {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.04) 47%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0.04) 53%,
+    transparent 58%
+  );
+  animation: metallic-shine 6.5s ease-in-out infinite;
+  pointer-events: none;
+  opacity: 0.7;
+  transition: opacity 300ms ease;
+}
+
+.tile-aluminium.is-hovered .metallic-sweep {
+  opacity: 1;
+  animation-duration: 4.5s;
+}
+
+@keyframes metallic-shine {
+  0% { transform: translateY(-30%) translateX(-30%); }
+  50% { transform: translateY(30%) translateX(30%); }
+  100% { transform: translateY(-30%) translateX(-30%); }
+}
+
+/* --------------------------------------------------------------------------
+   3. GOLD TILE (Top Right Tile)
+   -------------------------------------------------------------------------- */
+.tile-gold {
+  grid-column: 3;
+  grid-row: 1;
+  background: linear-gradient(145deg, #ab8637 0%, #8e6c27 100%);
+  border-color: rgba(255, 215, 120, 0.35);
+}
+
+.gold-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.gold-node {
+  transition: fill 300ms ease, filter 300ms ease;
+}
+
+.tile-gold.is-hovered .gold-node {
+  fill: #ffffff;
+  filter: drop-shadow(0 0 8px rgba(255, 220, 130, 0.9));
+}
+
+.gold-ring {
+  animation: ring-pulse 3s ease-in-out infinite;
+}
+
+@keyframes ring-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.4; }
+  50% { transform: scale(1.15); opacity: 0.8; }
+}
+
+.gold-shimmer {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 230, 150, 0.14) 0%, transparent 60%);
+  animation: gold-glow 4s ease-in-out infinite alternate;
+}
+
+@keyframes gold-glow {
+  0% { opacity: 0.3; }
+  100% { opacity: 0.85; }
+}
+
+/* --------------------------------------------------------------------------
+   4. SILVER TILE (Bottom Middle Tile)
+   -------------------------------------------------------------------------- */
+.tile-silver {
+  grid-column: 2;
+  grid-row: 2;
+  background: linear-gradient(145deg, #626a69 0%, #4e5554 100%);
+  border-color: rgba(210, 220, 218, 0.3);
+}
+
+.silver-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.silver-sweep {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    125deg,
+    transparent 43%,
+    rgba(255, 255, 255, 0.05) 47%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0.05) 53%,
+    transparent 57%
+  );
+  animation: silver-shine 7s ease-in-out infinite;
+  pointer-events: none;
+  opacity: 0.7;
+  transition: opacity 300ms ease;
+}
+
+.tile-silver.is-hovered .silver-sweep {
+  opacity: 1;
+  animation-duration: 4.8s;
+}
+
+@keyframes silver-shine {
+  0% { transform: translateY(30%) translateX(-30%); }
+  50% { transform: translateY(-30%) translateX(30%); }
+  100% { transform: translateY(30%) translateX(-30%); }
+}
+
+/* --------------------------------------------------------------------------
+   5. RARE EARTH ELEMENTS TILE (Bottom Right Tile)
+   -------------------------------------------------------------------------- */
+.tile-earth {
+  grid-column: 3;
+  grid-row: 2;
+  background: linear-gradient(145deg, #1b3d2d 0%, #122b1e 100%);
+  border-color: rgba(74, 222, 128, 0.3);
+}
+
+.earth-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.field-line {
+  transition: stroke 300ms ease, opacity 300ms ease;
+}
+
+.tile-earth.is-hovered .field-line {
+  stroke: #86efac;
+  opacity: 0.85;
+}
+
+.earth-particle {
+  filter: drop-shadow(0 0 5px rgba(134, 239, 172, 0.9));
+  transition: filter 300ms ease;
+}
+
+.tile-earth.is-hovered .earth-particle {
+  filter: drop-shadow(0 0 8px rgba(187, 247, 208, 1));
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Layout Adaptation
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .material-landscape-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  .tile-copper {
+    grid-column: 1 / span 2;
+    grid-row: auto;
+    min-height: 170px;
+  }
+  .tile-aluminium { grid-column: 1; grid-row: auto; min-height: 160px; }
+  .tile-gold { grid-column: 2; grid-row: auto; min-height: 160px; }
+  .tile-silver { grid-column: 1; grid-row: auto; min-height: 160px; }
+  .tile-earth { grid-column: 2; grid-row: auto; min-height: 160px; }
+}
+
+@media (max-width: 580px) {
+  .material-landscape-grid {
+    grid-template-columns: 1fr;
+  }
+  .tile-copper,
+  .tile-aluminium,
+  .tile-gold,
+  .tile-silver,
+  .tile-earth {
+    grid-column: 1;
+    min-height: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metallic-sweep,
+  .silver-sweep,
+  .gold-shimmer,
+  .copper-pulse,
+  .earth-particle,
+  .gold-ring {
+    animation: none !important;
+    opacity: 0.6 !important;
+  }
+}

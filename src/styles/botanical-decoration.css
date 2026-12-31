@@ -1,0 +1,222 @@
+/* ==========================================================================
+   Four-Corner Botanical Framing & Continuous Micro-Animation System
+   ========================================================================== */
+
+.corner-botanical-wrapper {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+  isolation: isolate;
+  user-select: none;
+}
+
+.botanical-corner {
+  position: absolute;
+  pointer-events: none;
+  overflow: visible;
+  opacity: 0.82;
+  transition: opacity 300ms ease;
+}
+
+/* Corner Positions & Orientation */
+.botanical-corner.top-left {
+  top: -10px;
+  left: -10px;
+  width: 250px;
+  height: 250px;
+  transform: rotate(180deg);
+}
+
+.botanical-corner.top-right {
+  top: -10px;
+  right: -10px;
+  width: 250px;
+  height: 250px;
+  transform: scaleX(-1) rotate(180deg);
+}
+
+.botanical-corner.bottom-left {
+  bottom: -10px;
+  left: -10px;
+  width: 250px;
+  height: 250px;
+}
+
+.botanical-corner.bottom-right {
+  bottom: -10px;
+  right: -10px;
+  width: 250px;
+  height: 250px;
+  transform: scaleX(-1);
+}
+
+/* --------------------------------------------------------------------------
+   Stems & Leaf Groups
+   -------------------------------------------------------------------------- */
+.botanical-stem {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: stem-draw 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes stem-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.botanical-leaf {
+  transform-box: fill-box;
+  pointer-events: auto;
+  opacity: 0;
+  animation: leaf-unfold 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: transform 240ms ease, opacity 240ms ease;
+}
+
+.botanical-leaf:hover {
+  transform: scale(1.06) rotate(3deg) !important;
+  opacity: 1 !important;
+}
+
+/* Transform Origins for Clean Junction Rotation */
+.botanical-leaf.leaf-1 { transform-origin: bottom right; }
+.botanical-leaf.leaf-2 { transform-origin: bottom left; }
+.botanical-leaf.leaf-3 { transform-origin: bottom right; }
+.botanical-leaf.leaf-4 { transform-origin: bottom left; }
+.botanical-leaf.leaf-5 { transform-origin: bottom right; }
+.botanical-leaf.leaf-6 { transform-origin: bottom left; }
+
+@keyframes leaf-unfold {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(8px);
+  }
+  to {
+    opacity: 0.88;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Continuous Micro-Animations (Swaying & Breathing Rhythms)
+   -------------------------------------------------------------------------- */
+.botanical-leaf.leaf-1 {
+  animation: leaf-unfold 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards 120ms,
+             leaf-breathe-1 4.8s ease-in-out infinite alternate 720ms;
+}
+
+.botanical-leaf.leaf-2 {
+  animation: leaf-unfold 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards 240ms,
+             leaf-breathe-2 5.9s ease-in-out infinite alternate 840ms;
+}
+
+.botanical-leaf.leaf-3 {
+  animation: leaf-unfold 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards 360ms,
+             leaf-breathe-3 6.4s ease-in-out infinite alternate 960ms;
+}
+
+.botanical-leaf.leaf-4 {
+  animation: leaf-unfold 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards 480ms,
+             leaf-breathe-1 5.2s ease-in-out infinite alternate 1080ms;
+}
+
+.botanical-leaf.leaf-5 {
+  animation: leaf-unfold 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards 600ms,
+             leaf-breathe-2 6.7s ease-in-out infinite alternate 1200ms;
+}
+
+.botanical-leaf.leaf-6 {
+  animation: leaf-unfold 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards 720ms,
+             leaf-breathe-3 4.5s ease-in-out infinite alternate 1320ms;
+}
+
+@keyframes leaf-breathe-1 {
+  0% { transform: rotate(-2.5deg) scale(0.98); }
+  50% { transform: rotate(2deg) scale(1.02); }
+  100% { transform: rotate(-2.5deg) scale(0.98); }
+}
+
+@keyframes leaf-breathe-2 {
+  0% { transform: rotate(2.2deg) scale(1.01); }
+  50% { transform: rotate(-2deg) scale(0.99); }
+  100% { transform: rotate(2.2deg) scale(1.01); }
+}
+
+@keyframes leaf-breathe-3 {
+  0% { transform: rotate(-1.8deg) scale(1); }
+  50% { transform: rotate(2.5deg) scale(1.03); }
+  100% { transform: rotate(-1.8deg) scale(1); }
+}
+
+/* Single Variant Positioning Overrides */
+.botanical-decoration {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.botanical-decoration.variant-auth {
+  bottom: -10px;
+  left: -10px;
+  width: 290px;
+  height: 310px;
+  opacity: 0.85;
+}
+
+.botanical-decoration.variant-auth-top-right {
+  top: -10px;
+  right: -10px;
+  width: 290px;
+  height: 310px;
+  opacity: 0.85;
+  transform: rotate(180deg);
+}
+
+.botanical-decoration.variant-upload {
+  bottom: -10px;
+  left: -10px;
+  width: 260px;
+  height: 280px;
+  opacity: 0.75;
+}
+
+.botanical-decoration.variant-details {
+  bottom: -10px;
+  left: -10px;
+  width: 240px;
+  height: 260px;
+  opacity: 0.75;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Adaptation
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .botanical-corner {
+    width: 180px !important;
+    height: 180px !important;
+    opacity: 0.65 !important;
+  }
+}
+
+@media (max-width: 550px) {
+  .botanical-corner.top-right,
+  .botanical-corner.bottom-right {
+    display: none;
+  }
+  .botanical-corner.top-left,
+  .botanical-corner.bottom-left {
+    width: 140px !important;
+    height: 140px !important;
+    opacity: 0.5 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .botanical-stem,
+  .botanical-leaf {
+    animation: none !important;
+    opacity: 0.75 !important;
+    transform: none !important;
+  }
+}

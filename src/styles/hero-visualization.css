@@ -1,0 +1,212 @@
+/* ==========================================================================
+   Hero Transparent Floating Device Video Visualization
+   ========================================================================== */
+
+.hero-video,
+.hero-video-container,
+.hero-visualization-container,
+.hero-device-floating-frame,
+.hero-chroma-canvas,
+.hero-fallback-video {
+  cursor: default;
+}
+
+.hero-visualization-container {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  min-height: 380px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  user-select: none;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  perspective: 1200px;
+  animation: hero-fade-in var(--motion-level-3) both 100ms;
+}
+
+/* Offscreen hidden source video */
+.hero-source-video-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+/* Suspended Float & Interactive Parallax Wrapper */
+.hero-float-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  transform-style: preserve-3d;
+  transition: opacity 400ms ease;
+  opacity: 0;
+}
+
+.hero-float-wrapper.is-ready {
+  opacity: 1;
+}
+
+/* Floating Device Frame with Gentle 2-4px vertical movement */
+.hero-device-floating-frame {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  animation: hero-gentle-float 6.5s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes hero-gentle-float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Chroma-Key Processed Transparent Canvas */
+.hero-chroma-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 490px;
+  object-fit: contain;
+  background: transparent;
+  border: none;
+  outline: none;
+  filter: drop-shadow(0 12px 28px rgba(32, 35, 31, 0.09));
+  transition: transform var(--motion-level-2), filter var(--motion-level-2);
+}
+
+.hero-visualization-container:hover .hero-chroma-canvas {
+  transform: scale(1.012);
+  filter: drop-shadow(0 16px 36px rgba(32, 35, 31, 0.13));
+}
+
+/* Graceful Video Fallback */
+.hero-fallback-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 490px;
+  object-fit: contain;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 32px rgba(32, 35, 31, 0.08);
+}
+
+/* Natural Subtle Contact Shadow Beneath Device */
+.hero-device-shadow {
+  position: absolute;
+  bottom: 4px;
+  left: 18%;
+  width: 64%;
+  height: 20px;
+  background: radial-gradient(ellipse at center, rgba(32, 35, 31, 0.14) 0%, rgba(32, 35, 31, 0.03) 55%, transparent 75%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(5px);
+  transform: scaleY(0.45);
+  animation: hero-shadow-breath 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes hero-shadow-breath {
+  0% {
+    transform: scaleY(0.45) scaleX(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scaleY(0.38) scaleX(0.93);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scaleY(0.45) scaleX(1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes hero-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Layout Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .hero-visualization-container {
+    max-width: 500px;
+  }
+
+  .hero-chroma-canvas {
+    max-height: 440px;
+  }
+}
+
+@media (max-width: 800px) {
+  .hero-visualization-container {
+    max-width: 440px;
+    min-height: 320px;
+    margin: 0 auto;
+  }
+
+  .hero-chroma-canvas {
+    max-height: 390px;
+  }
+
+  .hero-device-shadow {
+    bottom: 2px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-visualization-container {
+    max-width: 100%;
+    min-height: 280px;
+  }
+
+  .hero-chroma-canvas {
+    max-height: 340px;
+  }
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-device-floating-frame,
+  .hero-device-shadow {
+    animation: none !important;
+  }
+
+  .hero-float-wrapper {
+    transition: none !important;
+  }
+}

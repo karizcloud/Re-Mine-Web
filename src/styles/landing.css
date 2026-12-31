@@ -1,0 +1,121 @@
+.hero-section {
+  max-width: 1360px;
+  margin: 22px auto 0;
+  padding: 35px 42px 68px;
+  display: grid;
+  grid-template-columns: minmax(350px, 0.86fr) minmax(460px, 1.14fr);
+  gap: 70px;
+  align-items: center;
+}
+
+/* Hero Stagger Sequence */
+.hero-copy .eyebrow {
+  animation: rise-in var(--motion-level-3) both 100ms;
+}
+
+.hero-copy h1 {
+  animation: rise-in var(--motion-level-3) both 180ms;
+}
+
+.hero-description {
+  animation: rise-in var(--motion-level-3) both 300ms;
+}
+
+.hero-copy .primary-button {
+  animation: rise-in var(--motion-level-3) both 400ms;
+}
+
+.hero-device-image {
+  width: 100%;
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(32, 35, 31, 0.04), 0 2px 8px rgba(32, 35, 31, 0.02);
+  overflow: hidden;
+  transition: transform var(--motion-level-2),
+              box-shadow var(--motion-level-2),
+              border-color var(--motion-level-2);
+  animation: hero-image-in var(--motion-level-3) both 500ms;
+  will-change: transform;
+}
+
+.hero-device-image:hover {
+  border-color: #c4c5ba;
+  box-shadow: 0 16px 38px rgba(32, 35, 31, 0.07), 0 4px 12px rgba(32, 35, 31, 0.03);
+}
+
+.hero-device-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  object-fit: contain;
+  border-radius: 8px;
+  transition: transform var(--motion-level-3);
+}
+
+.hero-device-image:hover img {
+  transform: scale(1.008);
+}
+
+/* Journey Strip Process Connector Animation */
+.journey-step {
+  transition: background var(--motion-level-1), transform var(--motion-level-1);
+}
+
+.journey-step:hover {
+  background: rgba(36, 69, 55, 0.02);
+}
+
+.journey-step .step-main svg {
+  transition: transform var(--motion-level-1), color var(--motion-level-1);
+}
+
+.journey-step:hover .step-main svg {
+  transform: translateY(-2px);
+  color: var(--green-dark);
+}
+
+.journey-arrow {
+  transition: transform var(--motion-level-1), color var(--motion-level-1);
+}
+
+.journey-step:hover .journey-arrow {
+  transform: translateX(3px);
+  color: var(--green);
+}
+
+@keyframes hero-image-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 800px) {
+  .hero-section {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 43px;
+    padding: 46px 22px 50px;
+    margin: 0;
+  }
+
+  .hero-device-image {
+    width: 100%;
+    max-width: 100%;
+    padding: 8px;
+  }
+
+  .hero-device-image img {
+    max-height: 380px;
+  }
+}

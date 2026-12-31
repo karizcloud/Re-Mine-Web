@@ -1,0 +1,139 @@
+/* ==========================================================================
+   Method Selection Page — Reference Image Match
+   ========================================================================== */
+
+.method-page {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: #f6f6f2; /* Matching reference image off-white background */
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.method-main {
+  position: relative;
+  z-index: 5;
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 60px 24px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.method-main h1 {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4.5vw, 48px);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  text-align: center;
+  margin: 0 0 54px;
+  white-space: pre-line;
+  animation: rise-in 500ms var(--motion-ease-standard) both 100ms;
+}
+
+.method-options {
+  display: grid;
+  grid-template-columns: repeat(2, 330px);
+  gap: 36px;
+  justify-content: center;
+  width: 100%;
+  animation: rise-in 540ms var(--motion-ease-standard) both 200ms;
+}
+
+.method-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 44px 32px 36px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+}
+
+.method-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.07);
+}
+
+.method-label {
+  display: none;
+}
+
+.method-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #eaeee6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #183629;
+  margin-bottom: 24px;
+  transition: transform 220ms ease, background-color 220ms ease;
+}
+
+.method-card:hover .method-icon {
+  transform: scale(1.08);
+}
+
+.method-card h2 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+
+.method-copy {
+  font-size: 14px;
+  color: #686c64;
+  line-height: 1.45;
+  margin: 0 0 32px;
+  flex: 1;
+}
+
+.method-button {
+  width: 120px;
+  height: 42px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  transition: background-color 200ms ease, transform 200ms ease, color 200ms ease;
+}
+
+.method-card:first-child .method-button {
+  background: #183629;
+  color: #ffffff;
+}
+
+.method-card:last-child .method-button {
+  background: #dde4d7;
+  color: #244537;
+}
+
+.method-card:last-child:hover .method-button {
+  background: #183629;
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .method-options {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+  }
+}
